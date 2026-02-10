@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard -SMS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --accent-color: #e74c3c;
+            --success-color: #2ecc71;
+            --warning-color: #f1c40f;
+            --text-color: #333;
+            --sidebar-width: 250px;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            display: flex;
+        }
+
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--secondary-color);
+            height: 100vh;
+            position: fixed;
+            padding: 1rem;
+            color: white;
+        }
+
+        .student-profile {
+            text-align: center;
+            padding: 1.5rem;
+            border-bottom: 1px solid #34495e;
+        }
+
+        .student-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin-bottom: 1rem;
+            object-fit: cover;
+        }
+
+        .student-name {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .student-class {
+            color: #bdc3c7;
+        }
+
+        .nav-menu {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .nav-menu li {
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            padding: 0.75rem 1rem;
+            display: block;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            background-color: #34495e;
+        }
+
+        .main-content {
+            margin-left: var(--sidebar-width);
+            padding: 2rem;
+            width: calc(100% - var(--sidebar-width));
+        }
+
+        .welcome-banner {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-select {
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #fff;
+            color: #333;
+        }
+
+        .assignments {
+            display: grid;
+            gap: 20px;
+        }
+
+        .assignment-card {
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            padding: 20px;
+            display: grid;
+            gap: 15px;
+        }
+
+        .assignment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+        }
+
+        .subject {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+
+        .math { background-color: #e3f2fd; color: #1565c0; }
+        .science { background-color: #f1f8e9; color: #558b2f; }
+        .english { background-color: #fce4ec; color: #c2185b; }
+        .history { background-color: #fff3e0; color: #ef6c00; }
+
+        .due-date {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .title {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .description {
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .assignment-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .status {
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+
+        .pending {
+            background-color: #fff3e0;
+            color: #ef6c00;
+        }
+
+        .submitted {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .overdue {
+            background-color: #ffebee;
+            color: #c62828;
+        }
+
+        .submit-btn {
+            padding: 8px 20px;
+            border: none;
+            border-radius: 5px;
+            background-color: #2196f3;
+            color: white;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #1976d2;
+        }
+
+        .submit-btn:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 768px) {
+            .assignment-header {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .assignment-footer {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+<a href="user1.html"></a>
+<aside class="sidebar">
+        <div class="student-profile">
+            <img src="images/images.jpeg" alt="" class="student-avatar">
+            <div class="student-name">User</div>
+            <div class="student-class">Class 10A</div>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="user1.html"><span>Dashboard</span></a></li>
+            <li><a href="std_assgn.html"><span>Assignments</span></a></li>
+            <li><a href="std_att.html"><span>Attendance</span></a></li>
+            <li><a href="std_timetable.html"><span>Timetable</span></a></li>
+              <li><a href="fees.html"><span>Fees</span></a></li>
+            <li><a href="user_logout.html"><span>Logout</span></a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <div class="welcome-banner">
+            <h1>Heyy User!</h1>
+            <p>Sharpening my skills, one assignment at a time!.</p>
+        </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>My Assignments</h1>
+            <div class="filters">
+                <select class="filter-select">
+                    <option value="">All Subjects</option>
+                    <option value="math">Mathematics</option>
+                    <option value="science">Science</option>
+                    <option value="english">English</option>
+                    <option value="history">History</option>
+                </select>
+                <select class="filter-select">
+                    <option value="">All Status</option>
+                    <option value="pending">Pending</option>
+                    <option value="submitted">Submitted</option>
+                    <option value="overdue">Overdue</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="assignments">
+            <div class="assignment-card">
+                <div class="assignment-header">
+                    <span class="subject math">Mathematics</span>
+                    <span class="due-date">Due: Feb 20, 2025</span>
+                </div>
+                <h2 class="title">Quadratic Equations Problem Set</h2>
+                <p class="description">Complete problems 1-20 from Chapter 5. Show all work and steps clearly. Include graphs where required. Submit as a single PDF document.</p>
+                <div class="assignment-footer">
+                    <span class="status pending">Pending</span>
+                    <button class="submit-btn">Submit Assignment</button>
+                </div>
+            </div>
+
+            <div class="assignment-card">
+                <div class="assignment-header">
+                    <span class="subject science">Science</span>
+                    <span class="due-date">Due: Feb 15, 2025</span>
+                </div>
+                <h2 class="title">Lab Report: Plant Cell Structure</h2>
+                <p class="description">Write a detailed lab report on the plant cell structure observation experiment. Include diagrams, observations, and conclusions.</p>
+                <div class="assignment-footer">
+                    <span class="status submitted">Submitted</span>
+                    <button class="submit-btn" disabled>Submitted</button>
+                </div>
+            </div>
+
+            <div class="assignment-card">
+                <div class="assignment-header">
+                    <span class="subject english">English</span>
+                    <span class="due-date">Due: Feb 10, 2025</span>
+                </div>
+                <h2 class="title">Shakespeare Essay</h2>
+                <p class="description">Write a 1000-word essay analyzing the theme of ambition in Macbeth. Include textual evidence and proper citations.</p>
+                <div class="assignment-footer">
+                    <span class="status overdue">Overdue</span>
+                    <button class="submit-btn">Submit Late</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

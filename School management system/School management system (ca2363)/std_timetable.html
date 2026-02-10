@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard -SMS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --accent-color: #e74c3c;
+            --success-color: #2ecc71;
+            --warning-color: #f1c40f;
+            --text-color: #333;
+            --sidebar-width: 250px;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            display: flex;
+        }
+
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--secondary-color);
+            height: 100vh;
+            position: fixed;
+            padding: 1rem;
+            color: white;
+        }
+
+        .student-profile {
+            text-align: center;
+            padding: 1.5rem;
+            border-bottom: 1px solid #34495e;
+        }
+
+        .student-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin-bottom: 1rem;
+            object-fit: cover;
+        }
+
+        .student-name {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .student-class {
+            color: #bdc3c7;
+        }
+
+        .nav-menu {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .nav-menu li {
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            padding: 0.75rem 1rem;
+            display: block;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            background-color: #34495e;
+        }
+
+        .main-content {
+            margin-left: var(--sidebar-width);
+            padding: 2rem;
+            width: calc(100% - var(--sidebar-width));
+        }
+
+        .welcome-banner {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+      
+       
+        .notifications {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            background-color: white;
+            padding: 1rem;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        @media (max-width: 1024px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 60px;
+                overflow: hidden;
+            }
+
+            .student-profile {
+                padding: 0.5rem;
+            }
+
+            .student-avatar {
+                width: 40px;
+                height: 40px;
+            }
+
+            .student-name, .student-class {
+                display: none;
+            }
+
+            .main-content {
+                margin-left: 60px;
+                width: calc(100% - 60px);
+            }
+
+            .nav-menu span {
+                display: none;
+}
+}
+.container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .student-info {
+            display: flex;
+            gap: 20px;
+            color: #666;
+        }
+
+        .timetable {
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            color: #333;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        .subject {
+            font-weight: 500;
+            color: #2c3e50;
+        }
+
+        .time {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .room {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .teacher {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .break {
+            background-color: #f8f9fa;
+            color: #666;
+            font-style: italic;
+        }
+
+        @media (max-width: 768px) {
+            .student-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+          
+    </style>
+</head>
+<body>
+ <a href="user1.html"></a>
+ <aside class="sidebar">
+        <div class="student-profile">
+            <img src="images/images.jpeg" alt="" class="student-avatar">
+            <div class="student-name">User</div>
+            <div class="student-class">Class 10A</div>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="user1.html"><span>Dashboard</span></a></li>
+            <li><a href="#"><span>Assignments</span></a></li>
+            <li><a href="std_att.html"><span>Attendance</span></a></li>
+            <li><a href="std_timetable.html"><span>Timetable</span></a></li>
+              <li><a href="fees.html"><span>Fees</span></a></li>
+            <li><a href="user_logout.html"><span>Logout</span></a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <div class="welcome-banner">
+            <h1>Heyy User!</h1>
+            <p>Charting a path to success, one class at a time.</p>
+        </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>Class Timetable</h1>
+            <div class="student-info">
+                <div>Student Name: Student</div>
+                <div>Class: X-A</div>
+                <div>Roll Number: 1011</div>
+                <div>Academic Year: 2024-25</div>
+            </div>
+        </div>
+
+        <div class="timetable">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Monday</th>
+                        <th>Tuesday</th>
+                        <th>Wednesday</th>
+                        <th>Thursday</th>
+                        <th>Friday</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="time">8:00 - 8:30</td>
+                        <td>
+                            <div class="subject">English</div>
+                           
+                        </td>
+                        <td>
+                            <div class="subject">English</div>
+                           
+                        </td>
+                        <td>
+                            <div class="subject">Science I</div>
+                            
+                        </td>
+                        <td>
+                            <div class="subject">English</div>
+                           
+                        </td>
+                        <td>
+                            <div class="subject">English</div>
+                      </td>
+                    </tr>
+  <tr>
+                        <td class="time">8:30 - 9:00</td>
+                        <td>
+                            <div class="subject">Marathi</div>
+                           
+                        </td>
+                        <td>
+                            <div class="subject">Science I</div>
+                           
+                        </td>
+                        <td>
+                            <div class="subject">English</div>
+                            
+                        </td>
+                        <td>
+                            <div class="subject">Science I</div>
+                           
+                        </td>
+                        <td>
+                            <div class="subject">Algebra</div>
+                      </td>
+                    </tr>
+  <tr>
+                        <td class="time">9:00 - 9:30</td>
+                        <td>
+                            <div class="subject">V.Edu</div>
+                           
+                        </td>
+                        <td>
+                            <div class="subject">V.Edu</div>
+                           
+                        </td>
+                        <td>
+                            <div class="subject">Algebra</div>
+                            
+                        </td>
+                        <td>
+                            <div class="subject">V.Edu</div>
+                           
+                        </td>
+                        <td>
+                            <div class="subject">P.T</div>
+                      </td>
+                    </tr>
+                    <tr class="break">
+                        <td class="time">10:30 - 11:00</td>
+                        <td colspan="5">Morning Break</td>
+                    </tr>
+                    <tr>
+                        <td class="time">10:00 - 10:30</td>
+                        <td>
+                            <div class="subject">Hindi</div>
+                            
+                        </td>
+                        <td>
+                            <div class="subject">History</div>
+                            
+                        </td>
+                        <td>
+                            <div class="subject">Mathematics</div>
+                           
+                        </td>
+                        <td>
+                            <div class="subject">Marathi</div>                           
+                        </td>
+                        <td>
+                            <div class="subject">Computer</div>
+                        </td>
+                          <tr>
+                        <td class="time">10:30 - 11:00</td>
+                        <td>
+                            <div class="subject">Geography</div>
+                           
+                        </td>
+                        <td>
+                            <div class="subject">Geometry</div>
+                           
+                        </td>
+                        <td>
+                            <div class="subject">Hindi</div>
+                            
+                        </td>
+                        <td>
+                            <div class="subject">P.T</div>
+                           
+                        </td>
+                        <td>
+                            <div class="subject">Science II</div>
+                      </td>
+                    </tr>
+                      <tr>
+                        <td class="time">11:00 - 11:30</td>
+                        <td>
+                            <div class="subject">Algebra</div>
+                           
+                        </td>
+                        <td>
+                            <div class="subject">Science II</div>
+                           
+                        </td>
+                        <td>
+                            <div class="subject">Computer</div>
+                            
+                        </td>
+                        <td>
+                            <div class="subject">Marathi</div>
+                           
+                        </td>
+                        <td>
+                            <div class="subject">History</div>
+                      </td>
+                    </tr>        
+                        <tr>
+                        <td class="time">11:30 - 12:00</td>
+                        <td>
+                            <div class="subject">Geometry</div>
+                           
+                        </td>
+                        <td>
+                            <div class="subject">Geography</div>
+                           
+                        </td>
+                        <td>
+                            <div class="subject">English</div>
+                            
+                        </td>
+                        <td>
+                            <div class="subject">Algebra</div>
+                           
+                        </td>
+                        <td>
+                            <div class="subject">Geography</div>
+                      </td>
+                    </tr>
+ <tr class="break">
+                        <td class="time">12:00 - 12:30</td>
+                        <td colspan="5">Lunch Break</td>
+                    </tr> 
+ <tr>
+                        <td class="time">11:30 - 12:00</td>
+                        <td>
+                            <div class="subject">History</div>
+                           
+                        </td>
+                        <td>
+                            <div class="subject">History</div>
+                           
+                        </td>
+                        <td>
+                            <div class="subject">Geography</div>
+                            
+                        </td>
+                        <td>
+                            <div class="subject">History</div>
+                           
+                        </td>
+                        <td>
+                            <div class="subject">Hindi</div>
+                      </td>
+                    </tr>
+ <tr>
+                        <td class="time">12:00 - 12:30</td>
+                        <td>
+                            <div class="subject">Marathi</div>
+                           
+                        </td>
+                        <td>
+                            <div class="subject">Scout</div>
+                           
+                        </td>
+                        <td>
+                            <div class="subject">History</div>
+                            
+                        </td>
+                        <td>
+                            <div class="subject">Computer</div>
+                           
+                        </td>
+                        <td>
+                            <div class="subject">Games</div>
+                      </td>
+                    </tr>
+                <tr>                      
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
